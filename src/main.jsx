@@ -451,6 +451,7 @@ function App() {
         </section>
       </main>
       <footer className="site-footer"><a className="brand" href="#home"><span className="brand-mark"><img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" /></span> SHASHANK<span className="brand-muted">/DEV</span></a><span>Designed & built with curiosity. © {new Date().getFullYear()} Shashank.</span></footer>
+      <div className="mobile-bottom-space" aria-hidden="true"><span className="mobile-bottom-shape" /></div>
     </div>
     <a className="go-to-top" href="#home" aria-label="Go to top"><ArrowUp size={19} /></a>
     </>

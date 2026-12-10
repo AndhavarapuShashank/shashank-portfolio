@@ -1056,6 +1056,10 @@ body.is-scrolling::after {
   font-size: 11px
 }
 
+.mobile-bottom-space {
+  display: none
+}
+
 .go-to-top {
   position: fixed;
   right: 24px;
@@ -1280,6 +1284,20 @@ body.is-scrolling::after {
     width: 100%;
     line-height: 1.7
   }
+  .mobile-bottom-space {
+    display: grid;
+    width: 100%;
+    height: 25vh;
+    place-items: center
+  }
+  .mobile-bottom-shape {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,var(--cyan),var(--purple));
+    box-shadow: 0 0 18px rgba(167,139,250,.45), 0 0 32px rgba(103,232,249,.2);
+    animation: mobile-bottom-float 3s ease-in-out infinite
+  }
 }
 
 @media(max-width:380px) {
@@ -1296,6 +1314,15 @@ body.is-scrolling::after {
   }
   .hero-socials a {
     font-size: 10px
+  }
+}
+
+@keyframes mobile-bottom-float {
+  0%, 100% {
+    transform: translateY(0)
+  }
+  50% {
+    transform: translateY(-8px)
   }
 }
 
