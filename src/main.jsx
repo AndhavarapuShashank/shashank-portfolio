@@ -151,6 +151,31 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const spacer = document.querySelector(".mobile-bottom-space");
+    const contactSection = document.querySelector("#contact");
+
+    const updateSpacerHeight = () => {
+      const isPhone = window.matchMedia("(max-width: 620px)").matches;
+      const viewportHeight = document.documentElement.clientHeight;
+      const contactHeight = contactSection.getBoundingClientRect().height;
+
+      if (!isPhone || contactHeight > viewportHeight * 0.6) {
+        spacer.style.removeProperty("height");
+        spacer.style.display = isPhone ? "none" : "";
+        return;
+      }
+
+      spacer.style.removeProperty("display");
+      const distanceToSpacer = spacer.getBoundingClientRect().top - contactSection.getBoundingClientRect().top;
+      spacer.style.height = `${Math.max(0, viewportHeight - distanceToSpacer)}px`;
+    };
+
+    updateSpacerHeight();
+    window.addEventListener("resize", updateSpacerHeight);
+    return () => window.removeEventListener("resize", updateSpacerHeight);
+  }, []);
+
+  useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const elements = Array.from(document.querySelectorAll(
