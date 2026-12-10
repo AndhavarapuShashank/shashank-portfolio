@@ -65,7 +65,7 @@ function App() {
 
   useEffect(() => {
     if (
-      !window.matchMedia("(hover: hover)").matches ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) return;
 
@@ -301,9 +301,9 @@ function App() {
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <header className="site-header">
-        <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark">S.</span> SHASHANK<span className="brand-muted">/DEV</span></a>
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
+        <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark"><img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" /></span> SHASHANK<span className="brand-muted">/DEV</span></a>
+        <button className="mobile-menu" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="site-navigation">{menuOpen ? <X /> : <Menu />}</button>
+        <nav id="site-navigation" className={menuOpen ? "nav-links open" : "nav-links"}>
           {nav.map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-cta" href={`mailto:${profile.email}`} onClick={closeMenu}>Let's talk <ArrowUpRight size={15} /></a>
         </nav>
@@ -450,7 +450,7 @@ function App() {
           </div>
         </section>
       </main>
-      <footer className="site-footer"><a className="brand" href="#home"><span className="brand-mark">S.</span> SHASHANK<span className="brand-muted">/DEV</span></a><span>Designed & built with curiosity. © {new Date().getFullYear()} Shashank.</span></footer>
+      <footer className="site-footer"><a className="brand" href="#home"><span className="brand-mark"><img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" /></span> SHASHANK<span className="brand-muted">/DEV</span></a><span>Designed & built with curiosity. © {new Date().getFullYear()} Shashank.</span></footer>
     </div>
     <a className="go-to-top" href="#home" aria-label="Go to top"><ArrowUp size={19} /></a>
     </>
