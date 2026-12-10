@@ -153,6 +153,7 @@ function App() {
   useEffect(() => {
     const spacer = document.querySelector(".mobile-bottom-space");
     const contactSection = document.querySelector("#contact");
+    const footer = document.querySelector(".site-footer");
 
     const updateSpacerHeight = () => {
       const isPhone = window.matchMedia("(max-width: 620px)").matches;
@@ -166,8 +167,8 @@ function App() {
       }
 
       spacer.style.removeProperty("display");
-      const distanceToSpacer = spacer.getBoundingClientRect().top - contactSection.getBoundingClientRect().top;
-      spacer.style.height = `${Math.max(0, viewportHeight - distanceToSpacer)}px`;
+      const contentHeight = footer.getBoundingClientRect().bottom - contactSection.getBoundingClientRect().top - spacer.getBoundingClientRect().height;
+      spacer.style.height = `${Math.max(0, viewportHeight - contentHeight)}px`;
     };
 
     updateSpacerHeight();
@@ -475,8 +476,8 @@ function App() {
           </div>
         </section>
       </main>
-      <footer className="site-footer"><a className="brand" href="#home"><span className="brand-mark"><img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" /></span> SHASHANK<span className="brand-muted">/DEV</span></a><span>Designed & built with curiosity. © {new Date().getFullYear()} Shashank.</span></footer>
       <div className="mobile-bottom-space" aria-hidden="true"><span className="mobile-bottom-shape" /></div>
+      <footer className="site-footer"><a className="brand" href="#home"><span className="brand-mark"><img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" /></span> SHASHANK<span className="brand-muted">/DEV</span></a><span>Designed & built with curiosity. © {new Date().getFullYear()} Shashank.</span></footer>
     </div>
     <a className="go-to-top" href="#home" aria-label="Go to top"><ArrowUp size={19} /></a>
     </>
